@@ -1,0 +1,73 @@
+<%- include('../partials/flash', { success, error }) %>
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Manage</p>
+    <h1>Profile</h1>
+  </div>
+</div>
+
+<div class="form-card wide">
+  <form action="/admin/profile?_method=PUT" method="POST" enctype="multipart/form-data" class="admin-form">
+    <div class="field-row">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" value="<%= profile.name %>" required />
+      </div>
+      <div class="field">
+        <label for="tagline">Tagline / role</label>
+        <input type="text" id="tagline" name="tagline" value="<%= profile.tagline %>" placeholder="Full-Stack Developer" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="bio">Bio</label>
+      <textarea id="bio" name="bio" rows="4"><%= profile.bio %></textarea>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email" value="<%= profile.email %>" placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" value="<%= profile.location %>" placeholder="Ahmedabad, India" />
+      </div>
+    </div>
+
+    <div class="field-row three">
+      <div class="field">
+        <label for="github">GitHub URL</label>
+        <input type="text" id="github" name="github" value="<%= profile.github %>" placeholder="https://github.com/you" />
+      </div>
+      <div class="field">
+        <label for="linkedin">LinkedIn URL</label>
+        <input type="text" id="linkedin" name="linkedin" value="<%= profile.linkedin %>" placeholder="https://linkedin.com/in/you" />
+      </div>
+      <div class="field">
+        <label for="twitter">Twitter / X URL</label>
+        <input type="text" id="twitter" name="twitter" value="<%= profile.twitter %>" placeholder="https://x.com/you" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="resumeUrl">Resume link</label>
+      <input type="text" id="resumeUrl" name="resumeUrl" value="<%= profile.resumeUrl %>" placeholder="https://drive.google.com/..." />
+      <p class="hint">A link to a hosted PDF (Google Drive, Dropbox, etc).</p>
+    </div>
+
+    <div class="field">
+      <label for="avatar">Profile photo</label>
+      <% if (profile.avatar) { %>
+        <div class="current-cover"><img src="<%= profile.avatar %>" alt="" /><span>Current photo</span></div>
+      <% } %>
+      <input type="file" id="avatar" name="avatar" accept="image/*" />
+      <p class="hint">JPG, PNG or WEBP · max 5MB</p>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Save profile</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,75 @@
+<div class="form-page">
+  <div class="form-card">
+    <p class="eyebrow"><%= project ? 'Editing project' : 'New project' %></p>
+    <h1><%= project ? `Edit “${project.title}”` : 'Add a project' %></h1>
+
+    <form
+      action="<%= project ? `/admin/projects/${project._id}?_method=PUT` : '/admin/projects' %>"
+      method="POST"
+      enctype="multipart/form-data"
+      class="admin-form"
+    >
+      <div class="field">
+        <label for="title">Title *</label>
+        <input type="text" id="title" name="title" value="<%= project ? project.title : '' %>" placeholder="E-Commerce Dashboard" required />
+      </div>
+
+      <div class="field">
+        <label for="description">Description *</label>
+        <textarea id="description" name="description" rows="4" placeholder="What does this project do, and what problem does it solve?" required><%= project ? project.description : '' %></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="category">Category</label>
+          <input type="text" id="category" name="category" value="<%= project ? project.category : '' %>" placeholder="Web App" />
+        </div>
+        <div class="field">
+          <label for="order">Display order</label>
+          <input type="number" id="order" name="order" value="<%= project ? project.order : 0 %>" />
+          <p class="hint">Lower numbers appear first.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="techStack">Tech stack</label>
+        <input type="text" id="techStack" name="techStack"
+               value="<%= project && project.techStack ? project.techStack.join(', ') : '' %>"
+               placeholder="React, Node.js, MongoDB" />
+        <p class="hint">Comma-separated list.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="liveUrl">Live URL</label>
+          <input type="text" id="liveUrl" name="liveUrl" value="<%= project ? project.liveUrl : '' %>" placeholder="https://your-project.com" />
+        </div>
+        <div class="field">
+          <label for="repoUrl">Repository URL</label>
+          <input type="text" id="repoUrl" name="repoUrl" value="<%= project ? project.repoUrl : '' %>" placeholder="https://github.com/you/repo" />
+        </div>
+      </div>
+
+      <div class="field field-checkbox">
+        <label class="checkbox-label">
+          <input type="checkbox" name="featured" <%= project && project.featured ? 'checked' : '' %> />
+          Feature this project on the homepage
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="image">Cover image</label>
+        <% if (project && project.image) { %>
+          <div class="current-cover"><img src="<%= project.image %>" alt="" /><span>Current cover</span></div>
+        <% } %>
+        <input type="file" id="image" name="image" accept="image/*" />
+        <p class="hint">JPG, PNG, WEBP, GIF or SVG · max 5MB<% if (project) { %> · leave empty to keep the current image<% } %></p>
+      </div>
+
+      <div class="form-actions">
+        <a href="/admin/projects" class="btn-ghost">Cancel</a>
+        <button type="submit" class="btn-primary"><%= project ? 'Save changes' : 'Add project' %></button>
+      </div>
+    </form>
+  </div>
+</div>

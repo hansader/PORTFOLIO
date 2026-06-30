@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title><%= project.title %> · <%= profile.name || 'Portfolio' %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F3F4F8; --ink: #11131A; --surface: #FFFFFF; --border: #DDE0E8; --text-soft: #5B5F6B;
+  --pink: #FF4D8D; --amber: #FFB100; --mint: #21C77A;
+  --font-mono: 'JetBrains Mono', monospace; --font-body: 'Inter', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+.top-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 1.5rem; max-width: 980px; margin: 0 auto; }
+.top-nav .logo { font-family: var(--font-mono); font-weight: 700; font-size: 1rem; }
+.top-nav .logo span { color: var(--pink); }
+.back-link { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-soft); }
+.back-link:hover { color: var(--pink); }
+
+.detail-hero { padding: 1rem 1.5rem 2rem; }
+.proj-window { background: var(--ink); border-radius: 10px; overflow: hidden; box-shadow: 0 12px 32px rgba(17,19,26,0.18); }
+.proj-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.7rem 1rem; background: #1C1E27; }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot.red { background: #FF5F56; } .dot.yellow { background: #FFBD2E; } .dot.green { background: #27C93F; }
+.proj-bar-title { font-family: var(--font-mono); font-size: 0.78rem; color: #8A8D99; margin-left: 0.5rem; }
+.proj-cover { width: 100%; max-height: 420px; object-fit: cover; display: block; }
+.proj-cover-placeholder {
+  width: 100%; height: 280px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1C1E27, #2A2C36); color: var(--mint); font-family: var(--font-mono); font-size: 2.4rem;
+}
+
+.detail-body { padding: 0 1.5rem 3rem; }
+.proj-cmd { font-family: var(--font-mono); color: var(--pink); font-size: 0.85rem; margin: 0 0 0.5rem; }
+.detail-body h1 { font-size: 2rem; margin: 0 0 0.8rem; }
+.tech-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.tech-pill { font-family: var(--font-mono); font-size: 0.74rem; padding: 0.25rem 0.6rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--ink); }
+.detail-desc { color: var(--text-soft); line-height: 1.75; font-size: 1rem; margin-bottom: 1.6rem; }
+.detail-links { display: flex; gap: 0.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-weight: 600; font-size: 0.85rem; padding: 0.65rem 1.1rem; border-radius: 6px; border: 1.5px solid var(--border); }
+.btn-fill { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn-fill:hover { background: var(--pink); border-color: var(--pink); }
+.btn-outline:hover { border-color: var(--pink); color: var(--pink); }
+
+footer { text-align: center; padding: 1.6rem; font-size: 0.78rem; color: var(--text-soft); font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo">~/<span><%= (profile.name || 'portfolio').split(' ')[0].toLowerCase() %></span></div>
+  <a href="/" class="back-link">← back to portfolio</a>
+</header>
+
+<section class="detail-hero">
+  <div class="wrap">
+    <div class="proj-window">
+      <div class="proj-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="proj-bar-title"><%= project.category || 'project' %></span>
+      </div>
+      <% if (project.image) { %>
+        <img src="<%= project.image %>" alt="<%= project.title %>" class="proj-cover" />
+      <% } else { %>
+        <div class="proj-cover-placeholder"><%= project.title.charAt(0).toUpperCase() %></div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="detail-body">
+  <div class="wrap">
+    <p class="proj-cmd">$ ./<%= project.title.toLowerCase().replace(/\s+/g, '-') %> --info</p>
+    <h1><%= project.title %></h1>
+
+    <% if (project.techStack && project.techStack.length) { %>
+      <div class="tech-pills">
+        <% project.techStack.forEach(function(t) { %><span class="tech-pill"><%= t %></span><% }); %>
+      </div>
+    <% } %>
+
+    <p class="detail-desc"><%= project.description %></p>
+
+    <div class="detail-links">
+      <% if (project.liveUrl) { %><a href="<%= project.liveUrl %>" target="_blank" class="btn btn-fill">Live demo ↗</a><% } %>
+      <% if (project.repoUrl) { %><a href="<%= project.repoUrl %>" target="_blank" class="btn btn-outline">Source code ↗</a><% } %>
+    </div>
+  </div>
+</section>
+
+<footer>built with node.js, express &amp; mongodb · © <%= new Date().getFullYear() %> <%= profile.name %></footer>
+
+</body>
+</html>

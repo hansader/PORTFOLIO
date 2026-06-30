@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title><%= profile.name || 'Portfolio' %> · <%= profile.tagline || 'Developer' %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F3F4F8;
+  --ink: #11131A;
+  --surface: #FFFFFF;
+  --border: #DDE0E8;
+  --text-soft: #5B5F6B;
+  --pink: #FF4D8D;
+  --amber: #FFB100;
+  --mint: #21C77A;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); scroll-behavior: smooth; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ---------- top nav ---------- */
+.top-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 1.5rem; max-width: 980px; margin: 0 auto;
+}
+.top-nav .logo { font-family: var(--font-mono); font-weight: 700; font-size: 1rem; }
+.top-nav .logo span { color: var(--pink); }
+.top-nav nav { display: flex; gap: 1.4rem; font-size: 0.88rem; font-weight: 500; }
+.top-nav nav a:hover { color: var(--pink); }
+
+/* ---------- terminal hero ---------- */
+.hero { padding: 1.5rem 1.5rem 3rem; }
+.terminal {
+  background: var(--ink); border-radius: 10px; overflow: hidden;
+  box-shadow: 0 12px 32px rgba(17,19,26,0.18);
+}
+.terminal-bar {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1rem; background: #1C1E27;
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot.red { background: #FF5F56; }
+.dot.yellow { background: #FFBD2E; }
+.dot.green { background: #27C93F; }
+.terminal-title { color: #8A8D99; font-family: var(--font-mono); font-size: 0.78rem; margin-left: 0.6rem; }
+.terminal-body { padding: 2rem 1.8rem 2.4rem; color: #E7E8ED; font-family: var(--font-mono); }
+.term-line { margin-bottom: 0.5rem; font-size: 0.92rem; }
+.term-prompt { color: var(--mint); }
+.term-cmd { color: #E7E8ED; }
+.hero-name {
+  font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 700; margin: 1rem 0 0.2rem; line-height: 1.05;
+  color: #fff;
+}
+.hero-tagline { color: var(--amber); font-size: 1.1rem; margin: 0 0 1.2rem; }
+.hero-bio { color: #C7C9D3; font-family: var(--font-body); font-size: 0.98rem; line-height: 1.6; max-width: 560px; margin: 0 0 1.6rem; }
+.cursor { display: inline-block; width: 9px; height: 1.1rem; background: var(--mint); vertical-align: -2px; animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-weight: 600;
+  font-size: 0.85rem; padding: 0.65rem 1.1rem; border-radius: 6px; border: 1.5px solid transparent;
+}
+.btn-fill { background: var(--pink); color: #fff; }
+.btn-fill:hover { background: #e8447f; }
+.btn-outline { border-color: #3A3D49; color: #E7E8ED; }
+.btn-outline:hover { border-color: var(--mint); color: var(--mint); }
+
+/* ---------- section shells ---------- */
+.section { padding: 2.8rem 1.5rem; }
+.section-head { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 1.6rem; }
+.section-tag { font-family: var(--font-mono); color: var(--pink); font-size: 0.8rem; }
+.section-head h2 { font-family: var(--font-mono); font-size: 1.4rem; margin: 0; }
+
+/* ---------- about ---------- */
+.about-grid { display: grid; grid-template-columns: 140px 1fr; gap: 1.8rem; align-items: start; }
+.avatar-frame {
+  width: 140px; height: 140px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+  background: var(--surface); display: flex; align-items: center; justify-content: center;
+}
+.avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-placeholder { font-family: var(--font-mono); font-size: 2.2rem; color: var(--pink); }
+.about-text { color: var(--text-soft); line-height: 1.7; font-size: 0.98rem; }
+.meta-row { display: flex; gap: 1.4rem; margin-top: 1rem; font-family: var(--font-mono); font-size: 0.82rem; flex-wrap: wrap; }
+.meta-row span { color: var(--ink); }
+.meta-row .label { color: var(--text-soft); }
+
+/* ---------- skills ---------- */
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.6rem; }
+.skill-group h3 {
+  font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--text-soft); margin: 0 0 0.9rem;
+}
+.skill-item { margin-bottom: 0.8rem; }
+.skill-item-head { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 0.3rem; }
+.skill-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+.skill-fill { height: 100%; background: linear-gradient(90deg, var(--pink), var(--amber)); border-radius: 3px; }
+
+/* ---------- projects ---------- */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.4rem; }
+.proj-card {
+  background: var(--ink); border-radius: 10px; overflow: hidden;
+  box-shadow: 0 4px 14px rgba(17,19,26,0.1); transition: transform 0.15s ease;
+}
+.proj-card:hover { transform: translateY(-4px); }
+.proj-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.6rem 0.85rem; background: #1C1E27; }
+.proj-bar .dot { width: 9px; height: 9px; }
+.proj-bar-title { font-family: var(--font-mono); font-size: 0.72rem; color: #8A8D99; margin-left: 0.4rem; }
+.proj-cover { width: 100%; height: 170px; object-fit: cover; display: block; border-bottom: 1px solid #2A2C36; }
+.proj-cover-placeholder {
+  width: 100%; height: 170px; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1C1E27, #2A2C36); color: var(--mint); font-family: var(--font-mono); font-size: 1.8rem;
+}
+.proj-body { padding: 1.1rem 1.2rem 1.3rem; }
+.proj-cmd { font-family: var(--font-mono); color: var(--mint); font-size: 0.82rem; margin: 0 0 0.4rem; }
+.proj-title { color: #fff; font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem; font-family: var(--font-body); }
+.proj-desc { color: #A9ABB6; font-size: 0.88rem; line-height: 1.55; margin: 0 0 0.9rem; }
+.tech-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.tech-pill {
+  font-family: var(--font-mono); font-size: 0.7rem; padding: 0.2rem 0.55rem; border-radius: 999px;
+  background: #2A2C36; color: var(--amber);
+}
+.proj-links { display: flex; gap: 0.6rem; }
+.proj-links a {
+  font-family: var(--font-mono); font-size: 0.78rem; color: #E7E8ED; border: 1px solid #3A3D49;
+  padding: 0.35rem 0.7rem; border-radius: 6px;
+}
+.proj-links a:hover { border-color: var(--pink); color: var(--pink); }
+.featured-tag {
+  position: absolute; top: 0.6rem; right: 0.6rem; background: var(--amber); color: var(--ink);
+  font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px;
+}
+.proj-card { position: relative; }
+
+.empty-projects { text-align: center; padding: 3rem 1rem; color: var(--text-soft); font-family: var(--font-mono); }
+
+/* ---------- contact / footer ---------- */
+.contact { text-align: center; padding: 3.2rem 1.5rem; }
+.contact h2 { font-family: var(--font-mono); font-size: 1.6rem; margin: 0 0 0.6rem; }
+.contact p { color: var(--text-soft); margin: 0 0 1.4rem; }
+.contact-links { display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap; }
+.contact-links a {
+  font-family: var(--font-mono); font-size: 0.85rem; padding: 0.6rem 1.1rem; border-radius: 6px;
+  border: 1.5px solid var(--border); color: var(--ink);
+}
+.contact-links a:hover { border-color: var(--pink); color: var(--pink); }
+
+footer { text-align: center; padding: 1.6rem; font-size: 0.78rem; color: var(--text-soft); font-family: var(--font-mono); }
+
+@media (max-width: 600px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .avatar-frame { width: 96px; height: 96px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="logo">~/<span><%= (profile.name || 'portfolio').split(' ')[0].toLowerCase() %></span></div>
+  <nav>
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="terminal-title">whoami.sh</span>
+      </div>
+      <div class="terminal-body">
+        <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">whoami</span></div>
+        <h1 class="hero-name"><%= profile.name || 'Your Name' %></h1>
+        <p class="hero-tagline">// <%= profile.tagline || 'Full-Stack Developer' %></p>
+        <p class="hero-bio"><%= profile.bio %><span class="cursor"></span></p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-fill">View projects</a>
+          <% if (profile.resumeUrl) { %>
+            <a href="<%= profile.resumeUrl %>" target="_blank" class="btn btn-outline">Download résumé</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head"><span class="section-tag">01</span><h2>about</h2></div>
+    <div class="about-grid">
+      <div class="avatar-frame">
+        <% if (profile.avatar) { %>
+          <img src="<%= profile.avatar %>" alt="<%= profile.name %>" />
+        <% } else { %>
+          <span class="avatar-placeholder"><%= (profile.name || '?').charAt(0).toUpperCase() %></span>
+        <% } %>
+      </div>
+      <div>
+        <p class="about-text"><%= profile.bio %></p>
+        <div class="meta-row">
+          <% if (profile.location) { %><span><span class="label">loc:</span> <%= profile.location %></span><% } %>
+          <% if (profile.email) { %><span><span class="label">mail:</span> <%= profile.email %></span><% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="section-tag">02</span><h2>skills</h2></div>
+    <% var groupKeys = Object.keys(skillGroups); %>
+    <% if (groupKeys.length === 0) { %>
+      <p class="empty-projects">No skills listed yet.</p>
+    <% } else { %>
+      <div class="skill-groups">
+        <% groupKeys.forEach(function(cat) { %>
+          <div class="skill-group">
+            <h3><%= cat %></h3>
+            <% skillGroups[cat].forEach(function(s) { %>
+              <div class="skill-item">
+                <div class="skill-item-head"><span><%= s.name %></span><span><%= s.proficiency %>%</span></div>
+                <div class="skill-bar"><div class="skill-fill" style="width: <%= s.proficiency %>%;"></div></div>
+              </div>
+            <% }); %>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="section-tag">03</span><h2>projects</h2></div>
+    <% if (projects.length === 0) { %>
+      <p class="empty-projects">$ ls projects/ &rarr; (empty)</p>
+    <% } else { %>
+      <div class="project-grid">
+        <% projects.forEach(function(p) { %>
+          <article class="proj-card">
+            <% if (p.featured) { %><span class="featured-tag">featured</span><% } %>
+            <div class="proj-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="proj-bar-title"><%= p.category || 'project' %></span>
+            </div>
+            <a href="/projects/<%= p._id %>">
+              <% if (p.image) { %>
+                <img src="<%= p.image %>" alt="<%= p.title %>" class="proj-cover" />
+              <% } else { %>
+                <div class="proj-cover-placeholder"><%= p.title.charAt(0).toUpperCase() %></div>
+              <% } %>
+            </a>
+            <div class="proj-body">
+              <p class="proj-cmd">$ ./<%= p.title.toLowerCase().replace(/\s+/g, '-') %></p>
+              <h3 class="proj-title"><a href="/projects/<%= p._id %>"><%= p.title %></a></h3>
+              <p class="proj-desc"><%= p.description %></p>
+              <% if (p.techStack && p.techStack.length) { %>
+                <div class="tech-pills">
+                  <% p.techStack.forEach(function(t) { %><span class="tech-pill"><%= t %></span><% }); %>
+                </div>
+              <% } %>
+              <div class="proj-links">
+                <% if (p.liveUrl) { %><a href="<%= p.liveUrl %>" target="_blank">Live ↗</a><% } %>
+                <% if (p.repoUrl) { %><a href="<%= p.repoUrl %>" target="_blank">Code ↗</a><% } %>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>// let's build something</h2>
+  <p>Open to new projects, collaborations, and opportunities.</p>
+  <div class="contact-links">
+    <% if (profile.email) { %><a href="mailto:<%= profile.email %>">Email</a><% } %>
+    <% if (profile.github) { %><a href="<%= profile.github %>" target="_blank">GitHub</a><% } %>
+    <% if (profile.linkedin) { %><a href="<%= profile.linkedin %>" target="_blank">LinkedIn</a><% } %>
+    <% if (profile.twitter) { %><a href="<%= profile.twitter %>" target="_blank">Twitter</a><% } %>
+  </div>
+</section>
+
+<footer>built with node.js, express &amp; mongodb · © <%= new Date().getFullYear() %> <%= profile.name %></footer>
+
+</body>
+</html>

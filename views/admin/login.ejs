@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login · Portfolio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-mark">◆</div>
+    <h1>Portfolio CMS</h1>
+    <p class="login-sub">Sign in to manage your projects, skills, and profile.</p>
+
+    <% if (error && error.length) { %>
+      <div class="flash flash-error"><span>!</span> <%= error[0] %></div>
+    <% } %>
+
+    <form action="/admin/login" method="POST" class="login-form">
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required />
+      </div>
+      <button type="submit" class="btn-primary full-width">Sign in</button>
+    </form>
+
+    <p class="login-hint">Default credentials are set in your <code>.env</code> file.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<%- include('../partials/flash', { success, error }) %>
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Overview</p>
+    <h1>Dashboard</h1>
+  </div>
+  <a href="/admin/projects/add" class="btn-primary">+ Add project</a>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <span class="stat-num"><%= stats.totalProjects %></span>
+    <span class="stat-label">Total projects</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num"><%= stats.featuredCount %></span>
+    <span class="stat-label">Featured projects</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num"><%= stats.totalSkills %></span>
+    <span class="stat-label">Skills listed</span>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head">
+    <h2>Recent projects</h2>
+    <a href="/admin/projects">View all →</a>
+  </div>
+
+  <% if (recentProjects.length === 0) { %>
+    <p class="empty-note">No projects yet. <a href="/admin/projects/add">Add your first one</a>.</p>
+  <% } else { %>
+    <table class="admin-table">
+      <thead>
+        <tr><th>Title</th><th>Category</th><th>Featured</th><th>Added</th><th></th></tr>
+      </thead>
+      <tbody>
+        <% recentProjects.forEach(function(p) { %>
+          <tr>
+            <td><%= p.title %></td>
+            <td><%= p.category %></td>
+            <td><%= p.featured ? '★ Yes' : '—' %></td>
+            <td><%= new Date(p.createdAt).toLocaleDateString() %></td>
+            <td><a href="/admin/projects/<%= p._id %>/edit" class="row-link">Edit</a></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>

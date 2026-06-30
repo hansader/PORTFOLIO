@@ -1,0 +1,48 @@
+<%- include('../partials/flash', { success, error }) %>
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Manage</p>
+    <h1>Projects</h1>
+  </div>
+  <a href="/admin/projects/add" class="btn-primary">+ Add project</a>
+</div>
+
+<% if (projects.length === 0) { %>
+  <div class="empty-state">
+    <p>No projects yet.</p>
+    <a href="/admin/projects/add" class="btn-primary">Add your first project</a>
+  </div>
+<% } else { %>
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Cover</th><th>Title</th><th>Category</th><th>Featured</th><th>Order</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% projects.forEach(function(p) { %>
+        <tr>
+          <td>
+            <% if (p.image) { %>
+              <img src="<%= p.image %>" alt="" class="thumb" />
+            <% } else { %>
+              <div class="thumb thumb-placeholder"><%= p.title.charAt(0).toUpperCase() %></div>
+            <% } %>
+          </td>
+          <td><%= p.title %></td>
+          <td><%= p.category %></td>
+          <td><%= p.featured ? '★' : '—' %></td>
+          <td><%= p.order %></td>
+          <td class="actions-cell">
+            <a href="/admin/projects/<%= p._id %>/edit" class="btn-small btn-edit">Edit</a>
+            <form action="/admin/projects/<%= p._id %>?_method=DELETE" method="POST" class="inline-form"
+                  onsubmit="return confirm('Delete &quot;<%= p.title %>&quot;? This cannot be undone.');">
+              <button type="submit" class="btn-small btn-delete">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

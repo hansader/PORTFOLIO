@@ -1,0 +1,57 @@
+<%- include('../partials/flash', { success, error }) %>
+
+<div class="page-head">
+  <div>
+    <p class="eyebrow">Manage</p>
+    <h1>Skills</h1>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>Add a skill</h2></div>
+  <form action="/admin/skills" method="POST" class="inline-add-form">
+    <input type="text" name="name" placeholder="Skill name (e.g. React)" required />
+    <input type="text" name="category" placeholder="Category (e.g. Frontend)" required />
+    <input type="number" name="proficiency" placeholder="Proficiency %" min="0" max="100" value="75" />
+    <input type="number" name="order" placeholder="Order" value="0" />
+    <button type="submit" class="btn-primary">Add</button>
+  </form>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><h2>All skills</h2></div>
+
+  <% if (skills.length === 0) { %>
+    <p class="empty-note">No skills added yet.</p>
+  <% } else { %>
+    <%
+      // Each row's edit/delete forms are declared empty (no nested children),
+      // and the row's inputs/buttons reference them via the `form="..."` attribute.
+      // This keeps the table HTML valid (a <form> cannot legally wrap <td> elements)
+      // while still submitting all of a row's fields together.
+    %>
+    <% skills.forEach(function(s) { %>
+      <form id="edit-<%= s._id %>" action="/admin/skills/<%= s._id %>?_method=PUT" method="POST"></form>
+      <form id="del-<%= s._id %>" action="/admin/skills/<%= s._id %>?_method=DELETE" method="POST"></form>
+    <% }); %>
+
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Category</th><th>Proficiency</th><th>Order</th><th>Actions</th></tr></thead>
+      <tbody>
+        <% skills.forEach(function(s) { %>
+          <tr>
+            <td><input type="text" name="name" value="<%= s.name %>" form="edit-<%= s._id %>" /></td>
+            <td><input type="text" name="category" value="<%= s.category %>" form="edit-<%= s._id %>" /></td>
+            <td><input type="number" name="proficiency" value="<%= s.proficiency %>" min="0" max="100" form="edit-<%= s._id %>" /></td>
+            <td><input type="number" name="order" value="<%= s.order %>" form="edit-<%= s._id %>" /></td>
+            <td class="actions-cell">
+              <button type="submit" form="edit-<%= s._id %>" class="btn-small btn-edit">Save</button>
+              <button type="submit" form="del-<%= s._id %>" class="btn-small btn-delete"
+                      onclick="return confirm('Remove &quot;<%= s.name %>&quot;?');">Delete</button>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
